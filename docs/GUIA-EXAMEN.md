@@ -15,6 +15,29 @@ otro examen (17-12-2026). No se debe usar para justificar este proyecto: aquí e
 
 Si el docente publica una rúbrica nueva, revisarla y agregar los indicadores a esta guía.
 
+El correo se revisó de nuevo el **14-12-2026**: el hilo del 8-12 incluye la retroalimentación de la
+EP3 (15:27) y la lista de nueve correcciones (15:28). No hay un correo más nuevo ni un anuncio en
+AVA a esa fecha.
+
+## Retroalimentación de la EP3 que originó las correcciones (8-12, 15:27)
+
+El mismo hilo del correo incluye las observaciones que dieron origen a la lista de correcciones:
+
+| Observación de la EP3 | Cómo quedó en la EFT |
+| --- | --- |
+| Sin refresh token; el JWT no se renovaba | Se implementó refresh token opaco, guardado como hash SHA-256, con rotación en cada uso |
+| Logout solo local; el token seguía válido hasta vencer | `/auth/logout` revoca el refresh token en el servidor; el frontend limpia la sesión |
+| Consola H2 abierta sin autenticación | `spring.h2.console.enabled=${H2_CONSOLE_ENABLED:false}` y permiso condicional en `SecurityConfig` |
+| Sin validación al recargar: no se usaba `/auth/me` ni `expiraEn` | `AuthContext` valida con `/auth/me` y `RutaProtegida` muestra «Validando sesión…» |
+| La sesión terminaba a las 2 horas | El interceptor renueva el access token ante un 401 y la sesión continúa |
+| El cierre de sesión no se comunicaba al servidor | El botón Salir llama a `/auth/logout` antes de limpiar el `localStorage` |
+
+**Matiz de seguridad:** el logout revoca el refresh token y el cliente ya no puede renovar, pero el
+access JWT que ya estaba emitido sigue siendo válido hasta su expiración (2 h por defecto). Si se
+exige invalidarlo en el mismo instante del logout, la mejora es agregar `tokenVersion` en `Usuario`
+y en el JWT, o una lista de revocación de `jti`. No se implementó en esta base para no cambiar el
+alcance; está anotado como mejora posible.
+
 ## Los nueve puntos del docente y cómo están cubiertos
 
 | # | Lo que pide el mensaje del 8-12 | Implementación | Evidencia |

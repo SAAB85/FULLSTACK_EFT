@@ -4,6 +4,32 @@ Una entrada por sesión, la más reciente arriba. Al empezar: leer esta entrada 
 
 ---
 
+## 2026-12-14 — Revisión del correo de correcciones
+
+**Qué se hizo**
+
+- Se revisó en Gmail el hilo del docente Fernando Díaz del 8-12-2026. Contiene dos mensajes:
+  - 15:27: retroalimentación de la EP3 (tokens, logout, H2, validación de sesión).
+  - 15:28: lista de nueve correcciones para el examen final.
+- Se verificó que no hay un correo más nuevo del docente ni un anuncio nuevo en AVA al 14-12.
+- Se confirmó que la base de `FULLSTACK_EFT` cubre las nueve correcciones.
+- Se agregó a `docs/GUIA-EXAMEN.md` la tabla que relaciona la retroalimentación de la EP3 con la
+  solución implementada.
+
+**Matiz detectado**
+
+- El logout revoca el refresh token en el servidor, pero el access JWT ya emitido sigue siendo
+  válido hasta su expiración (2 h por defecto). Queda como mejora posible agregar `tokenVersion` o
+  una lista de revocación de `jti` si se exige invalidarlo en el mismo instante.
+
+**Pendientes**
+
+- Sin cambios de código en esta revisión.
+- Se mantienen los pendientes del equipo: aceptación de Benjamín, aporte de pruebas, ensayo y
+  confirmación de hora/sala en AVA.
+
+---
+
 ## 2026-12-14 — Base del examen transversal
 
 **Qué se hizo**
