@@ -1,0 +1,27 @@
+# Backend
+backend/target/
+backend/data/
+backend/graphify-out/
+backend/HELP.md
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.env
+frontend/.env.local
+frontend/*.local
+
+# Python / build auxiliar
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE y sistema
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db

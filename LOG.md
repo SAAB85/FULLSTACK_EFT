@@ -1,0 +1,66 @@
+# Bitácora — FULLSTACK_EFT
+
+Una entrada por sesión, la más reciente arriba. Al empezar: leer esta entrada y `DECISIONES.md`.
+
+---
+
+## 2026-12-14 — Base del examen transversal
+
+**Qué se hizo**
+
+- Se creó el proyecto `02-Proyectos/FULLSTACK_EFT` a partir del código de la EP3, con paquete
+  `cl.duoc.fullstack.eft` y carpetas `backend/`, `frontend/` y `docs/`.
+- Backend:
+  - Se agregó el modelo `RefreshToken` y `Correlativo` con sus repositorios.
+  - Se implementó `RefreshTokenService` (hash SHA-256, rotación, revocación y expiración) y
+    `AuthService` (login, refresh, logout, registro de cliente y `/auth/me`).
+  - Se implementó la gestión completa de usuarios: listar, obtener, crear, actualizar, cambiar rol
+    y activar/desactivar, con validación de auto-protección del admin y último admin activo.
+  - Se agregó la edición y eliminación de boletas según estado, y la protección de concurrencia con
+    locks pesimistas y correlativo bloqueado.
+  - Se endureció la configuración: `JWT_SECRET` obligatorio, consola H2 desactivada por defecto,
+    CORS por variable, verificación de usuario habilitado en el filtro JWT.
+  - Se documentó el controlador de usuarios en Swagger.
+  - Se agregó el manejo de `TokenInvalidoException`, `AuthenticationException`,
+    `DisabledException` y conflictos de integridad.
+- Frontend:
+  - Se crearon `AuthService`, `ProductoService`, `UsuarioService` y se amplió `BoletaService`.
+  - Se reemplazaron las llamadas directas a Axios de las páginas por servicios.
+  - Se implementó el contexto de sesión con `/auth/me`, estado «Validando sesión…», eventos de
+    sesión y logout que revoca el refresh.
+  - Se implementó el interceptor de Axios con single-flight, reintento único y renovación en 401.
+  - Se agregó la página pública de registro de cliente.
+  - Se completó la pantalla de usuarios (crear, editar, rol, estado) y la edición/eliminación de
+    boletas desde el detalle.
+  - Se agregaron validaciones reutilizables para login, registro, usuario y producto.
+  - Se agregaron 49 pruebas con Vitest y Testing Library.
+- Documentación:
+  - README, arquitectura, API, seguridad, concurrencia, pruebas, guía de equipo, guía de examen,
+    banco de preguntas, repaso de materias, guion de presentación y PPT + PDF.
+  - Se tomaron capturas de la app para la presentación.
+- Se registraron las decisiones D1–D20 en `DECISIONES.md`.
+
+**Verificación**
+
+- Backend: 22 pruebas en verde (`.\mvnw.cmd test`).
+- Frontend: 49 pruebas en verde (`npm run test:run`).
+- Build de producción de React: correcto.
+- Demo manual en navegador: login, validación con `/auth/me`, refresh forzando un token inválido en
+  `localStorage`, registro de cliente, CRUD de usuarios, compra, edición de boleta, pago, anulación,
+  cierre de sesión y restricción por rol en `/usuarios`.
+- Base local `backend/data/` generada durante las pruebas: no se versiona.
+
+**Estado al cerrar**
+
+- La base funciona y está documentada.
+- El código no tiene la EP3 como dependencia: es un proyecto nuevo en `FULLSTACK_EFT`.
+- `JWT_SECRET` no está en el repositorio; debe configurarse en el entorno.
+
+**Pendientes**
+
+1. Crear el repositorio `SAAB85/FULLSTACK_EFT` en GitHub, subir `main` e invitar a Benjamín Sandoval
+   como colaborador.
+2. Que Benjamín revise y haga un aporte verificable (PR, prueba o documentación).
+3. Ensayar la demo y las preguntas del banco, idealmente el martes 15-12.
+4. Confirmar fecha, hora y sala en AVA; si aparece una rúbrica nueva de DSY1104, mapearla en
+   `docs/GUIA-EXAMEN.md`.
