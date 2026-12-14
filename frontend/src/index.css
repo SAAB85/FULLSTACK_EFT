@@ -1,0 +1,125 @@
+:root {
+  --eft-ink: #13212e;
+  --eft-muted: #5d6b78;
+  --eft-bg: #f3f5f7;
+  --eft-surface: #ffffff;
+  --eft-line: #dfe5ea;
+  --eft-brand: #0f766e;
+  --eft-brand-strong: #0b5f59;
+  --eft-accent: #f2b134;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--eft-bg);
+  color: var(--eft-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.app-shell main {
+  flex: 1;
+}
+
+.app-navbar {
+  background: var(--eft-ink);
+  border-bottom: 3px solid var(--eft-brand);
+}
+
+.app-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.app-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+  color: #fff;
+}
+
+.brand-dot {
+  color: var(--eft-accent);
+}
+
+.app-footer {
+  padding: 1.25rem 0;
+  background: #e8edf1;
+  color: var(--eft-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--eft-line);
+}
+
+.hero-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at top right, rgba(242, 177, 52, 0.25), transparent 45%),
+    linear-gradient(135deg, #ffffff 0%, #eef7f5 100%);
+  border: 1px solid var(--eft-line);
+  box-shadow: 0 18px 40px -30px rgba(19, 33, 46, 0.45);
+}
+
+.info-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--eft-surface);
+  border: 1px solid var(--eft-line);
+  box-shadow: 0 12px 30px -26px rgba(19, 33, 46, 0.5);
+}
+
+.info-kicker {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: var(--eft-brand);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.btn-brand {
+  --bs-btn-bg: var(--eft-brand);
+  --bs-btn-border-color: var(--eft-brand);
+  --bs-btn-hover-bg: var(--eft-brand-strong);
+  --bs-btn-hover-border-color: var(--eft-brand-strong);
+  --bs-btn-active-bg: var(--eft-brand-strong);
+  --bs-btn-active-border-color: var(--eft-brand-strong);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.75rem 1rem;
+}
+
+.table thead th {
+  background: #f8fafb;
+  color: var(--eft-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom-color: var(--eft-line);
+}
+
+code {
+  color: var(--eft-brand-strong);
+}
+
+.cantidad-input {
+  max-width: 90px;
+}
