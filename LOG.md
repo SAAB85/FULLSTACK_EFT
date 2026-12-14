@@ -56,11 +56,20 @@ Una entrada por sesión, la más reciente arriba. Al empezar: leer esta entrada 
 - El código no tiene la EP3 como dependencia: es un proyecto nuevo en `FULLSTACK_EFT`.
 - `JWT_SECRET` no está en el repositorio; debe configurarse en el entorno.
 
+**Publicación**
+
+- Repositorio creado en <https://github.com/SAAB85/FULLSTACK_EFT> (público, rama `main`).
+- Tres commits iniciales, todos con autoría de Sebastián Antipán:
+  1. `Base backend EFT: JWT, refresh tokens, CRUD y pruebas`
+  2. `Base frontend EFT: sesion, refresh, usuarios y pruebas`
+  3. `Documentacion, guia de examen y presentacion EFT`
+- Invitación de colaborador enviada a `BenjaminSandoval1` con permiso de escritura (pendiente de
+  aceptación).
+
 **Pendientes**
 
-1. Crear el repositorio `SAAB85/FULLSTACK_EFT` en GitHub, subir `main` e invitar a Benjamín Sandoval
-   como colaborador.
-2. Que Benjamín revise y haga un aporte verificable (PR, prueba o documentación).
-3. Ensayar la demo y las preguntas del banco, idealmente el martes 15-12.
-4. Confirmar fecha, hora y sala en AVA; si aparece una rúbrica nueva de DSY1104, mapearla en
+1. Que Benjamín acepte la invitación, revise y haga un aporte verificable (PR, prueba o
+   documentación).
+2. Ensayar la demo y las preguntas del banco, idealmente el martes 15-12.
+3. Confirmar fecha, hora y sala en AVA; si aparece una rúbrica nueva de DSY1104, mapearla en
    `docs/GUIA-EXAMEN.md`.

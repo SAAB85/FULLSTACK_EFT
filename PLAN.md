@@ -34,7 +34,7 @@ Llegar al examen final de DSY1104 con:
 | Swagger de usuarios | En código | Swagger UI y `docs/API.md` |
 | Documentación | En código | README y carpeta `docs/` |
 | PPT | En código | `docs/Presentacion-EFT.pptx` + PDF |
-| Repositorio GitHub + colaborador | Pendiente | falta crear y subir |
+| Repositorio GitHub + colaborador | Hecho | `SAAB85/FULLSTACK_EFT`, rama `main` y 3 commits; invitación enviada a `BenjaminSandoval1` |
 | Aporte del compañero y ensayo | Pendiente | coordinación del equipo |
 
 ## Tareas
@@ -45,9 +45,9 @@ Llegar al examen final de DSY1104 con:
 - [x] Crear la presentación y el guion.
 - [x] Crear el banco de preguntas.
 - [x] Verificar la app en navegador (login, refresh, usuarios, registro, compra, boleta).
-- [ ] Crear el repositorio `FULLSTACK_EFT` en GitHub y subir la rama `main`.
-- [ ] Invitar a Benjamín Sandoval como colaborador.
-- [ ] Pedir a Benjamín que revise y haga un aporte verificable (PR, prueba o documentación).
+- [x] Crear el repositorio `FULLSTACK_EFT` en GitHub y subir la rama `main`.
+- [x] Invitar a Benjamín Sandoval como colaborador.
+- [ ] Pedir a Benjamín que acepte la invitación, revise y haga un aporte verificable (PR, prueba o documentación).
 - [ ] Ensayar la demo completa y las preguntas, idealmente el martes 15-12.
 - [ ] Confirmar horario y sala en AVA.
 - [ ] Si el docente publica una rúbrica nueva, mapear sus indicadores y agregarlos a `docs/GUIA-EXAMEN.md`.
@@ -62,7 +62,7 @@ Llegar al examen final de DSY1104 con:
 
 ## Definición de terminado
 
-- [ ] `main` en GitHub con la base y la documentación.
+- [x] `main` en GitHub con la base y la documentación.
 - [ ] Colaborador aceptado y al menos un PR revisado.
 - [ ] Pruebas y build en verde en las máquinas de ambos.
 - [ ] Demo ensayada con la sesión limpia al inicio.
