@@ -34,7 +34,7 @@ Llegar al examen final de DSY1104 con:
 | Swagger de usuarios | En código | Swagger UI y `docs/API.md` |
 | Documentación | En código | README y carpeta `docs/` |
 | PPT | En código | `docs/Presentacion-EFT.pptx` + PDF |
-| Repositorio GitHub + colaborador | Hecho | `SAAB85/FULLSTACK_EFT`, rama `main` y 3 commits; invitación enviada a `BenjaminSandoval1` |
+| Repositorio GitHub + colaborador | Hecho | `SAAB85/FULLSTACK_EFT`, rama `main`; invitación enviada a `BenjaminSandoval1` |
 | Aporte del compañero y ensayo | Pendiente | coordinación del equipo |
 
 ## Tareas

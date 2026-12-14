@@ -59,10 +59,11 @@ Una entrada por sesión, la más reciente arriba. Al empezar: leer esta entrada 
 **Publicación**
 
 - Repositorio creado en <https://github.com/SAAB85/FULLSTACK_EFT> (público, rama `main`).
-- Tres commits iniciales, todos con autoría de Sebastián Antipán:
+- Commits iniciales, todos con autoría de Sebastián Antipán:
   1. `Base backend EFT: JWT, refresh tokens, CRUD y pruebas`
   2. `Base frontend EFT: sesion, refresh, usuarios y pruebas`
   3. `Documentacion, guia de examen y presentacion EFT`
+  4. `Actualiza plan y bitacora con la publicacion del repositorio`
 - Invitación de colaborador enviada a `BenjaminSandoval1` con permiso de escritura (pendiente de
   aceptación).
 
