@@ -4,6 +4,36 @@ Una entrada por sesión, la más reciente arriba. Al empezar: leer esta entrada 
 
 ---
 
+## 2026-12-14 — Demo local montada para la presentación
+
+**Qué se hizo**
+
+- Se levantó el backend con `.\mvnw.cmd spring-boot:run` (puerto 8080) y un
+  `JWT_SECRET` aleatorio de la sesión, sin guardarlo en archivos.
+- Se levantó el frontend con `npm run dev` (puerto 5173).
+- Se verificó el flujo conectado: login `admin/admin123`, `/auth/me`, productos,
+  categorías, usuarios, boletas y tienda; Swagger responde en
+  `http://localhost:8080/swagger-ui/index.html`.
+- La base local se creó desde cero en `backend/data/eftdb`: 3 usuarios demo,
+  4 categorías y 5 productos. No hay boletas hasta que el cliente compre.
+- Firefox quedó maximizado en `http://localhost:5173/login`, con la presentación
+  (`docs/Presentacion-EFT.pdf`, 17 páginas) en la pestaña anterior y Swagger en
+  otra ventana. El Explorador quedó abierto en `docs/`.
+- No se modificó el código ni los datos demo, y no se agregó `.env`.
+
+**Estado al cerrar**
+
+- Backend y frontend quedan corriendo a propósito mientras la sesión de DSH siga
+  abierta. Si se detienen, se vuelven a levantar con los comandos del README.
+- La demo arranca en el login; los botones ADMIN/VENDEDOR/CLIENTE llenan las
+  credenciales de prueba.
+
+**Pendientes**
+
+- Ensayar la demo completa y cerrar los procesos al terminar la presentación.
+
+---
+
 ## 2026-12-14 — Revisión del correo de correcciones
 
 **Qué se hizo**

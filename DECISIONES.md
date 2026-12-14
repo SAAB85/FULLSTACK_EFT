@@ -24,6 +24,7 @@ Cada decisión se registra con su estado y el lugar donde vive.
 | D18 | No fijar umbral de cobertura porque el mensaje del docente no lo exige; priorizar flujos críticos | Decidido | `docs/PRUEBAS.md` |
 | D19 | Presentación individual: ambos deben explicar todo; la división es de preparación | Decidido | `docs/GUIA-EQUIPO.md` |
 | D20 | El equipo trabaja con ramas y PR revisados; cada integrante firma sus commits | Decidido | `docs/GUIA-EQUIPO.md` |
+| D21 | La presentación se proyecta con la copia PDF en Firefox (no hay PowerPoint instalado); el `.pptx` queda como fuente | Probado | `docs/Presentacion-EFT.pdf`; bitácora 14-12 |
 
 ## Pendientes asociados
 
