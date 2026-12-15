@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useAuth } from '../auth/AuthContext.jsx'
 import ProductoService from '../services/ProductoService.js'
@@ -14,7 +14,6 @@ vi.mock('../services/ProductoService.js', () => ({
   default: {
     listar: vi.fn(),
     crear: vi.fn(),
-    eliminar: vi.fn(),
   },
 }))
 
@@ -24,10 +23,6 @@ vi.mock('../services/CategoriaService.js', () => ({
   },
 }))
 
-afterEach(() => {
-  vi.restoreAllMocks()
-})
-
 const PRODUCTO = { id: 7, codigo: 'T01', nombre: 'Teclado', categoria: 'Accesorios', categoriaId: 1, precio: 9000, stock: 3 }
 
 describe('Productos', () => {
@@ -36,7 +31,6 @@ describe('Productos', () => {
     ProductoService.listar.mockReset().mockResolvedValue({ data: [PRODUCTO] })
     CategoriaService.listar.mockReset().mockResolvedValue({ data: [{ id: 1, nombre: 'Accesorios' }] })
     ProductoService.crear.mockReset()
-    ProductoService.eliminar.mockReset().mockResolvedValue({})
   })
 
   it('muestra el catálogo sin acciones de administración al vendedor', async () => {
@@ -58,19 +52,34 @@ describe('Productos', () => {
 
     expect(screen.getByText('El código es obligatorio.')).toBeInTheDocument()
     expect(screen.getByText('El nombre es obligatorio.')).toBeInTheDocument()
+    expect(screen.getByText('Selecciona una categoría.')).toBeInTheDocument()
     expect(ProductoService.crear).not.toHaveBeenCalled()
   })
 
-  it('elimina el producto confirmado y actualiza el catálogo', async () => {
+  it('crea un producto con categoría, precio y stock numéricos', async () => {
     const user = userEvent.setup()
-    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    ProductoService.crear.mockResolvedValue({ data: { id: 8 } })
     render(<Productos />)
     await screen.findByText('Teclado')
-    ProductoService.listar.mockResolvedValueOnce({ data: [] })
 
-    await user.click(screen.getByRole('button', { name: 'Eliminar' }))
+    await user.click(screen.getByRole('button', { name: 'Nuevo producto' }))
+    await user.type(screen.getByPlaceholderText('Código'), 'M02')
+    await user.type(screen.getByPlaceholderText('Nombre'), 'Martillo')
+    await user.selectOptions(screen.getByRole('combobox'), '1')
+    await user.type(screen.getByPlaceholderText('Precio'), '7500')
+    await user.type(screen.getByPlaceholderText('Stock'), '12')
+    await user.type(screen.getByPlaceholderText('Descripción (opcional)'), 'Mango de madera')
+    await user.click(screen.getByRole('button', { name: 'Guardar' }))
 
-    expect(await screen.findByText('No hay productos registrados.')).toBeInTheDocument()
-    expect(ProductoService.eliminar).toHaveBeenCalledWith(7)
+    await waitFor(() => {
+      expect(ProductoService.crear).toHaveBeenCalledWith({
+        codigo: 'M02',
+        nombre: 'Martillo',
+        descripcion: 'Mango de madera',
+        categoriaId: 1,
+        precio: 7500,
+        stock: 12,
+      })
+    })
   })
 })

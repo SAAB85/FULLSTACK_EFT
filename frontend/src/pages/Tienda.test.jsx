@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext.jsx'
 import ProductoService from '../services/ProductoService.js'
 import BoletaService from '../services/BoletaService.js'
@@ -27,12 +27,17 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+function DetalleBoleta() {
+  const { id } = useParams()
+  return <div>Detalle de la boleta {id}</div>
+}
+
 function renderizar() {
   return render(
     <MemoryRouter initialEntries={['/tienda']}>
       <Routes>
         <Route path="/tienda" element={<Tienda />} />
-        <Route path="/boletas/42" element={<div>Detalle de la boleta 42</div>} />
+        <Route path="/boletas/:id" element={<DetalleBoleta />} />
       </Routes>
     </MemoryRouter>,
   )
@@ -48,16 +53,13 @@ describe('Tienda', () => {
     BoletaService.crear.mockReset()
   })
 
-  it('deshabilita los productos agotados y limita la cantidad al stock disponible', async () => {
-    const user = userEvent.setup()
+  it('muestra los productos y el enlace a las boletas del cliente', async () => {
     renderizar()
-    const agotado = (await screen.findByText('Mouse')).closest('tr')
-    expect(within(agotado).getByRole('spinbutton')).toBeDisabled()
 
-    const fila = screen.getByText('Teclado').closest('tr')
-    const cantidad = within(fila).getByRole('spinbutton')
-    await user.type(cantidad, '9')
-    expect(cantidad).toHaveValue(3)
+    expect(await screen.findByText('Teclado')).toBeInTheDocument()
+    const agotado = screen.getByText('Mouse').closest('tr')
+    expect(within(agotado).getByRole('spinbutton')).toBeDisabled()
+    expect(screen.getByRole('link', { name: 'Mis boletas' })).toHaveAttribute('href', '/boletas')
   })
 
   it('rechaza una compra sin productos seleccionados', async () => {

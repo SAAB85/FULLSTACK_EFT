@@ -28,15 +28,19 @@ describe('Boletas', () => {
     render(<MemoryRouter><Boletas /></MemoryRouter>)
 
     const fila = (await screen.findByText('B-042')).closest('tr')
+    expect(screen.getByText('Tus compras registradas en la tienda.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Nueva compra' })).toHaveAttribute('href', '/tienda')
     expect(within(fila).getByText('PAGADA')).toBeInTheDocument()
     expect(within(fila).getByRole('link', { name: 'Ver detalle' })).toHaveAttribute('href', '/boletas/42')
   })
 
-  it('ofrece una nueva compra al cliente sin boletas', async () => {
+  it('muestra todas las boletas al vendedor sin ofrecer una nueva compra', async () => {
+    useAuth.mockReturnValue({ rol: 'VENDEDOR' })
     BoletaService.listar.mockResolvedValue({ data: [] })
     render(<MemoryRouter><Boletas /></MemoryRouter>)
 
-    expect(await screen.findByText('Todavía no hay boletas registradas.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Nueva compra' })).toHaveAttribute('href', '/tienda')
+    await screen.findByText('Todavía no hay boletas registradas.')
+    expect(screen.getByText('Todas las boletas de la tienda.')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Nueva compra' })).not.toBeInTheDocument()
   })
 })
